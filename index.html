@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f9dce8">
+  <title>MOM — আমার পৃথিবী</title>
+  <style>
+    :root{--pink:#f7c8d9;--deep:#a9436c;--rose:#d9789c;--cream:#fff8fa;--ink:#603849}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;background:var(--cream);color:var(--ink)}
+    .hero{min-height:94vh;display:grid;place-items:center;text-align:center;padding:48px 20px;position:relative;overflow:hidden;
+      background:linear-gradient(135deg,rgba(255,244,248,.90),rgba(247,200,217,.78)),url("images/photo-01.jpg") center 42%/cover}
+    .hero:before,.hero:after{content:"🌹";position:absolute;font-size:clamp(45px,9vw,90px);opacity:.25;animation:float 5s ease-in-out infinite}
+    .hero:before{left:7%;top:12%}.hero:after{right:8%;bottom:12%;animation-delay:1.5s}
+    @keyframes float{50%{transform:translateY(-15px) rotate(8deg)}}
+    .hero-inner{max-width:760px;background:rgba(255,250,252,.82);border:1px solid #fff;padding:clamp(28px,6vw,58px);border-radius:28px;box-shadow:0 18px 55px #9f456322;backdrop-filter:blur(6px)}
+    .eyebrow{letter-spacing:3px;color:var(--deep);font-size:.85rem}
+    h1{font-size:clamp(2.6rem,9vw,5.5rem);line-height:1.1;color:var(--deep);margin:14px 0}
+    h2{font-size:clamp(1.7rem,5vw,2.5rem);color:var(--deep);margin:0 0 14px}
+    p{line-height:1.9}
+    .lead{font-size:clamp(1rem,3vw,1.25rem)}
+    .btn{display:inline-block;border:0;border-radius:999px;padding:13px 24px;margin:8px 5px;background:var(--deep);color:white;text-decoration:none;font:inherit;cursor:pointer;box-shadow:0 7px 18px #a9436c33}
+    .btn.light{background:white;color:var(--deep);border:1px solid #edb5ca}
+    nav{position:sticky;top:0;z-index:5;display:flex;justify-content:center;flex-wrap:wrap;gap:5px;padding:10px;background:#fff9fbeF;backdrop-filter:blur(10px);border-bottom:1px solid #f2d5e0}
+    nav a{color:var(--deep);text-decoration:none;padding:8px 12px;border-radius:20px;font-size:.92rem}
+    nav a:hover{background:#fce5ed}
+    section{padding:72px 18px;max-width:1050px;margin:auto}
+    .center{text-align:center}
+    .sub{color:#8b6373;max-width:700px;margin:0 auto 28px}
+    .letter{background:white;border:1px solid #f2d5e0;border-radius:24px;padding:clamp(22px,5vw,42px);box-shadow:0 12px 35px #a9436c12;max-width:800px;margin:auto}
+    .letter p{font-size:1.05rem}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+    .photo{border:0;padding:0;background:white;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px #74364b18;cursor:pointer;min-height:210px}
+    .photo img{width:100%;height:270px;display:block;object-fit:cover;transition:transform .35s}
+    .photo:hover img{transform:scale(1.04)}
+    .rose-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+    .rose-card{background:white;border:1px solid #f3d6e1;border-radius:20px;padding:24px 18px;text-align:center}
+    .rose-card .emoji{font-size:2.2rem}
+    .surprise{background:linear-gradient(135deg,#fff0f5,#f8d2e0);border-radius:26px;padding:36px 22px;text-align:center}
+    .hidden-note{display:none;margin:22px auto 0;max-width:700px;background:#fff;border-radius:18px;padding:24px;line-height:2}
+    footer{text-align:center;padding:35px 15px;background:#f9e2eb;color:#87566b}
+    .modal{display:none;position:fixed;inset:0;background:#1e1018e8;z-index:20;align-items:center;justify-content:center;padding:18px}
+    .modal img{max-width:95vw;max-height:88vh;border-radius:14px;object-fit:contain}
+    .close{position:absolute;top:16px;right:20px;color:white;background:transparent;border:0;font-size:2rem;cursor:pointer}
+    @media(max-width:600px){nav a{font-size:.8rem;padding:7px 8px}section{padding:54px 16px}.photo img{height:230px}}
+  </style>
+</head>
+<body>
+  <header class="hero" id="home">
+    <div class="hero-inner">
+      <div class="eyebrow">🌸 ভালোবাসায় সাজানো ছোট্ট এক পৃথিবী 🌸</div>
+      <h1>শুভ জন্মদিন, MOM</h1>
+      <p class="lead">আমার জীবনের প্রথম আশ্রয়, প্রথম ভালোবাসা আর চিরদিনের ভরসা—তুমি।</p>
+      <p>এই ছোট্ট গোলাপের বাগানটা শুধু তোমার জন্য, মা। ❤️</p>
+      <a class="btn" href="#letter">তোমার জন্য কিছু কথা 💌</a>
+      <a class="btn light" href="#memories">আমাদের স্মৃতি 🌷</a>
+    </div>
+  </header>
+
+  <nav aria-label="মূল মেনু">
+    <a href="#home">শুরু</a><a href="#letter">চিঠি</a><a href="#garden">ভালোবাসা</a><a href="#memories">স্মৃতি</a><a href="#surprise">শেষ উপহার</a>
+  </nav>
+
+  <section id="letter">
+    <div class="center"><h2>💌 মায়ের জন্য একটি চিঠি</h2><p class="sub">কিছু কথা, যা হয়তো প্রতিদিন বলা হয় না…</p></div>
+    <article class="letter">
+      <p><strong>প্রিয় MOM,</strong></p>
+      <p>তোমাকে কীভাবে ধন্যবাদ জানাব, মা? আমার ছোটবেলা থেকে আজ পর্যন্ত কতভাবে যে তুমি আমার পাশে থেকেছ, তার হিসাব হয়তো কোনোদিন করতে পারব না। তোমার আদর, তোমার শাসন, তোমার চিন্তা—সবকিছুর মধ্যেই লুকিয়ে আছে আমার জন্য তোমার অফুরন্ত ভালোবাসা।</p>
+      <p>আমি হয়তো সবসময় মনের কথা সুন্দর করে বলতে পারি না। কখনও ভুল করি, কখনও তোমার কথা শুনতে দেরি করি। তবুও একটা কথা সত্যি—তুমি আমার জীবনের সবচেয়ে আপন মানুষদের একজন, আর তোমার মুখের হাসি আমার কাছে ভীষণ মূল্যবান।</p>
+      <p>তোমার জীবনের প্রতিটি দিন আনন্দে, সুস্থতায় আর শান্তিতে ভরে উঠুক। তোমার সব স্বপ্ন পূরণ হোক। আজকের দিনটা তোমার মতোই সুন্দর হোক।</p>
+      <p><strong>শুভ জন্মদিন, মা। তোমাকে অনেক অনেক ভালোবাসি। ❤️</strong></p>
+      <p style="text-align:right">— তোমার ছেলে 🌹</p>
+    </article>
+  </section>
+
+  <section id="garden">
+    <div class="center"><h2>🌹 তোমার জন্য ভালোবাসার গোলাপ</h2><p class="sub">এই বাগানের প্রতিটি ফুলে লুকিয়ে আছে তোমাকে বলা একটি কথা।</p></div>
+    <div class="rose-grid">
+      <div class="rose-card"><div class="emoji">🌹</div><h3>তোমার ভালোবাসা</h3><p>যে ভালোবাসায় আমার পৃথিবীটা সুন্দর।</p></div>
+      <div class="rose-card"><div class="emoji">🌷</div><h3>তোমার আদর</h3><p>যেখানে মন খারাপও একটু একটু করে ভালো হয়ে যায়।</p></div>
+      <div class="rose-card"><div class="emoji">🌸</div><h3>তোমার হাসি</h3><p>আমার কাছে পৃথিবীর সবচেয়ে সুন্দর দৃশ্যগুলোর একটি।</p></div>
+      <div class="rose-card"><div class="emoji">💗</div><h3>তোমার আশীর্বাদ</h3><p>জীবনের প্রতিটি পথে আমার সাহস হয়ে থেকো।</p></div>
+    </div>
+  </section>
+
+  <section id="memories">
+    <div class="center"><h2>📸 আমাদের ছোট্ট স্মৃতির অ্যালবাম</h2><p class="sub">তোমার সঙ্গে কাটানো মুহূর্তগুলোই আমার কাছে অমূল্য। ছবিতে চাপ দিলে বড় করে দেখতে পারবে।</p></div>
+    <div class="gallery">
+      <button class="photo" onclick="showPhoto(this)"><img src="images/photo-01.jpg" alt="মায়ের সঙ্গে ছোটবেলার স্মৃতি"></button>
+      <button class="photo" onclick="showPhoto(this)"><img src="images/photo-02.jpg" alt="মা ও ছেলের ছবি"></button>
+      <button class="photo" onclick="showPhoto(this)"><img src="images/photo-03.jpg" alt="মায়ের সঙ্গে একটি সুন্দর মুহূর্ত"></button>
+      <button class="photo" onclick="showPhoto(this)"><img src="images/photo-04.jpg" alt="মায়ের একক ছবি"></button>
+      <button class="photo" onclick="showPhoto(this)"><img src="images/photo-05.jpg" alt="মায়ের সঙ্গে স্মৃতি"></button>
+      <button class="photo" onclick="showPhoto(this)"><img src="images/photo-06.jpg" alt="মায়ের সঙ্গে উৎসবের ছবি"></button>
+      <button class="photo" onclick="showPhoto(this)"><img src="images/photo-07.jpg" alt="মায়ের ছবি"></button>
+      <button class="photo" onclick="showPhoto(this)"><img src="images/photo-08.jpg" alt="মায়ের সঙ্গে ছবি"></button>
+      <button class="photo" onclick="showPhoto(this)"><img src="images/photo-09.jpg" alt="মায়ের সুন্দর একটি মুহূর্ত"></button>
+      <button class="photo" onclick="showPhoto(this)"><img src="images/photo-10.jpg" alt="মায়ের ছবি"></button>
+    </div>
+  </section>
+
+  <section id="surprise">
+    <div class="surprise">
+      <div style="font-size:3rem">🎂🌹🎁</div>
+      <h2>মা, তোমার জন্য শেষ উপহার</h2>
+      <p>এই ছোট্ট উপহারটা খুলে দেখবে?</p>
+      <button class="btn" onclick="document.getElementById('finalNote').style.display='block';this.style.display='none'">উপহারটি খুলে দেখো ❤️</button>
+      <div class="hidden-note" id="finalNote">
+        <h2>তুমিই আমার ঘর, মা। 🫂</h2>
+        <p>জীবনে যত দূরেই যাই না কেন, তোমার কাছে ফিরে আসার অনুভূতিটাই আমার সবচেয়ে বড় শান্তি। তোমার হাতের স্নেহ, তোমার কথা আর তোমার ভালোবাসা—এসবের কোনো বিকল্প নেই।</p>
+        <p>তোমার মুখে হাসি থাকুক, মন ভালো থাকুক, আর প্রতিটি সকাল তোমার জন্য নতুন আনন্দ নিয়ে আসুক।</p>
+        <h2>শুভ জন্মদিন, MOM! 👑</h2>
+        <p>তোমাকে অনেক ভালোবাসি। আজ, আগামীকাল, সবসময়। 💗</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div style="font-size:1.6rem">🌹 💗 🌸</div>
+    <p><strong>MOM — আমার পৃথিবীর রানী</strong></p>
+    <p>এই ছোট্ট উপহারটি ভালোবাসা দিয়ে তৈরি।</p>
+  </footer>
+
+  <div class="modal" id="photoModal" onclick="closePhoto()">
+    <button class="close" aria-label="বন্ধ করুন" onclick="closePhoto()">×</button>
+    <img id="largePhoto" alt="বড় করে দেখা ছবি">
+  </div>
+  <script>
+    function showPhoto(button){
+      document.getElementById('largePhoto').src=button.querySelector('img').src;
+      document.getElementById('photoModal').style.display='flex';
+    }
+    function closePhoto(){document.getElementById('photoModal').style.display='none'}
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closePhoto()});
+  </script>
+</body>
+</html>
